@@ -186,6 +186,18 @@ require("snacks").setup({
 	indent = { enabled = true },
 	statuscolumn = { enabled = true },
 	words = { enabled = true },
-	picker = { enabled = true },
+	picker = {
+		enabled = true,
+		sources = {
+			explorer = {
+				hidden = true,
+				ignored = true,
+				auto_close = false,
+				layout = { layout = { position = "left", width = 32 } },
+			},
+		},
+	},
+	-- Sidebar file tree; Oil stays the handler for `nvim .` and directory buffers
+	explorer = { enabled = true, replace_netrw = false },
 	scroll = { enabled = false },
 })

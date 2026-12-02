@@ -33,6 +33,11 @@ map("n", "ss", function()
 	end
 end, { desc = "Symbols in file" })
 
+-- File tree (sidebar)
+map("n", "<leader>E", function()
+	Snacks.explorer()
+end, { desc = "File tree" })
+
 -- File explorer
 vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("codex_oil_keymaps", { clear = true }),
