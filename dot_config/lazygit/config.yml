@@ -16,7 +16,7 @@ customCommands:
   - key: "<c-g>"
     context: "global"
     description: "Commit with Claude (/commit)"
-    command: claude -p "/commit" --allowedTools "Bash(git *)" "Read" "Edit" 2>/dev/null
+    command: claude -p "/commit" --settings '{"disableAllHooks":true}' --allowedTools "Bash(git *)" "Read" "Edit"
     output: popup
     outputTitle: "Claude /commit"
     loadingText: "Claude is committing"
