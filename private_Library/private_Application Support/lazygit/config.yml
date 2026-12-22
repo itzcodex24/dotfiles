@@ -1,0 +1,36 @@
+git:
+  pagers:
+    - colorArg: always
+      pager: delta --dark --paging=never --syntax-theme base16-256 -s
+  merge:
+    tool: nvim
+  mergetool:
+    prompt: false
+  mergetool "nvim":
+    cmd: nvim -c "DiffviewOpen"
+
+os:
+  editPreset: "nvim"
+
+customCommands:
+  - key: "<c-r>"
+    context: "tags"
+    description: "Create GitHub Release"
+    prompts:
+      - type: "input"
+        title: "Release Tag"
+        key: "Tag"
+        initialValue: "{{ .SelectedTag.Name }}"
+      - type: "confirm"
+        title: "Confirm Release"
+        key: "confirm"
+        body: "Create release {{ .Form.Tag }}?"
+    command: "gh release create {{ .Form.Tag }} --generate-notes --latest"
+    loadingText: "Creating GitHub release..."
+  - key: "<c-g>"
+    context: "global"
+    description: "Commit with Claude (/commit)"
+    command: claude -p "/commit" --settings '{"disableAllHooks":true}' --allowedTools "Bash(git *)" "Read" "Edit"
+    output: popup
+    outputTitle: "Claude /commit"
+    loadingText: "Claude is committing"
